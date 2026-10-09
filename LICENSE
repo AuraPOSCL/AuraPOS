@@ -1,0 +1,83 @@
+ACUERDO DE LICENCIA DE USUARIO FINAL Y CONDICIONES DE SERVICIO (EULA)
+PRODUCTO: AURAPOS ENTERPRISE v1.0 (EDICIÓN COMERCIAL RETAIL CHILE)
+PROPIETARIO Y TITULAR DE DERECHOS: AURAPOS SpA
+================================================================================
+
+AVISO LEGAL VINCULANTE - LEA CUIDADOSAMENTE ANTES DE UTILIZAR EL SISTEMA:
+El presente documento constituye un contrato legalmente vinculante entre usted (en adelante
+el 'LICENCIATARIO', persona natural o jurídica titular del establecimiento de comercio)
+y AURAPOS SpA (en adelante el 'LICENCIANTE'). Al instalar, compilar o ejecutar el software,
+usted consiente de manera expresa e irrevocable someterse a las siguientes cláusulas:
+
+CLÁUSULA 1: CONCESIÓN DE LICENCIA Y NATURALEZA DEL DERECHO DE USO
+El Licenciante otorga al Licenciatario una licencia de software de carácter estrictamente
+personal, limitada, no exclusiva, revocable, intransferible y no sublicenciable, para instalar
+y operar una (1) copia del software AuraPOS Enterprise en una única estación de trabajo
+o punto de venta debidamente identificada por su firma digital única de hardware (HWID).
+Bajo ninguna circunstancia la entrega del software implica transferencia de propiedad,
+derechos de autor, patentes o secretos comerciales asociados al código fuente o binarios.
+
+CLÁUSULA 2: ARQUITECTURA OFFLINE-FIRST Y CUSTODIA EXCLUSIVA DE BASES DE DATOS LOCALES
+AuraPOS Enterprise opera primordialmente bajo una arquitectura local ('Offline-First') para
+garantizar latencia de cero milisegundos en transacciones comerciales, almacenando la
+información transaccional, contable y de stock en una base de datos local SQLite (pos_local.db).
+2.1. El Licenciatario asume la responsabilidad exclusiva de la integridad, resguardo físico,
+seguridad informática y copias de seguridad periódicas (backups) del archivo de base de datos.
+2.2. El Licenciante queda totalmente liberado de responsabilidad civil, penal o comercial
+ante pérdidas de datos provocadas por fallas de disco duro, virus o malware en el equipo,
+cortes de suministro eléctrico no respaldados por UPS, o manipulación manual del archivo.
+
+CLÁUSULA 3: MODELO SAAS, VALIDACIÓN REMOTA Y MECANISMO DE CORTE (KILL-SWITCH)
+El software opera bajo la modalidad de Software as a Service (SaaS) sujeto al pago de una
+tarifa de suscripción periódica o periodo de prueba legalmente acordado.
+3.1. El software cuenta con un mecanismo programado de control operativo (Kill-Switch y bloqueo
+por fecha/heartbeat) que valida periódicamente el estado de la suscripción contra la nube.
+3.2. Si la suscripción expira, se detecta adulteración fraudulenta del reloj del sistema
+operativo, o se emite una directiva de suspensión por falta de pago, el sistema limitará o
+bloqueará el acceso al mesón de ventas hasta el ingreso de una clave válida o regularización.
+
+CLÁUSULA 4: RESTRICCIONES TÉCNICAS E INGENIERÍA INVERSA
+Queda terminantemente prohibido para el Licenciatario, sus dependientes o terceros:
+a) Descompilar, desensamblar, aplicar ingeniería inversa o traducir el binario compilado.
+b) Alterar, eludir o hackear los algoritmos criptográficos PBKDF2, hashes de licencias o el
+validador del HWID de triple capa.
+c) Extraer las llaves privadas RSA de timbraje fiscal o alterar el esquema de base de datos.
+d) Revender, alquilar, sublicenciar o distribuir instaladores no autorizados del software.
+
+CLÁUSULA 5: CUMPLIMIENTO TRIBUTARIO Y NORMATIVO (REPÚBLICA DE CHILE)
+Las funcionalidades de cálculo de IVA (19%), tasas del Impuesto Adicional ILA (D.L. 825) y
+la regla de la Ley N° 20.956 (Ley de Redondeo para pagos en efectivo) constituyen herramientas
+de cálculo matemático configuradas según la normativa vigente en Chile.
+Es responsabilidad legal exclusiva del contribuyente y su representante legal verificar la
+exactitud de sus declaraciones ante el Servicio de Impuestos Internos (SII), formulaciones
+del Formulario F29, custodia de folios CAF autorizados y emisión de boletas electrónicas.
+
+CLÁUSULA 6: TELEMETRÍA ASÍNCRONA Y PRIVACIDAD DE DATOS
+Para efectos de soporte técnico, validación de licencias y sincronización en la nube (Supabase),
+el sistema recopila asíncronamente resúmenes numéricos de ventas, folios y estados de versión.
+El Licenciante no comercializará ni transferirá datos comerciales sensibles a terceros y tratará
+dicha información bajo estrictos estándares de confidencialidad y secreto industrial.
+
+CLÁUSULA 7: POLÍTICA DE ACTUALIZACIONES AUTOMÁTICAS
+Las actualizaciones del sistema serán descargadas de forma desatendida mediante repositorios
+seguros y aplicadas al cerrar la sesión de caja. Solo los terminales con suscripción al día
+tienen derecho a recibir parches correctivos y mejoras de la versión v1.0 Enterprise.
+
+CLÁUSULA 8: EXCLUSIÓN DE GARANTÍAS Y LÍMITE DE RESPONSABILIDAD FINANCIERA
+El software se suministra 'TAL CUAL' (AS-IS), sin garantías explícitas o implícitas de
+comerciabilidad o idoneidad para un propósito particular. En ningún caso el Licenciante será
+responsable por lucro cesante, pérdidas indirectas, descuadres de caja o multas tributarias.
+La responsabilidad patrimonial máxima del Licenciante frente a cualquier disputa se limitará
+al monto total efectivamente pagado por el Licenciatario en la última mensualidad.
+
+CLÁUSULA 9: TERMINACIÓN Y REVOCACIÓN
+Cualquier incumplimiento de las cláusulas aquí descritas facultará al Licenciante a revocar
+la licencia de uso con efecto inmediato mediante kill-switch remoto y ejercer las acciones
+legales contempladas en la Ley N° 17.336 sobre Propiedad Intelectual de Chile.
+
+CLÁUSULA 10: LEY APLICABLE Y TRIBUNALES COMPETENTES
+El presente contrato se regirá e interpretará conforme a las leyes de la República de Chile.
+Para todos los efectos legales, las partes fijan su domicilio en la ciudad de Santiago de Chile
+y se someten a la jurisdicción de sus tribunales ordinarios de justicia.
+
+Copyright (c) 2026 AuraPOS SpA. Todos los derechos reservados.
