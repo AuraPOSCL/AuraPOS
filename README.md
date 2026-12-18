@@ -93,16 +93,17 @@ A diferencia de los sistemas web tradicionales que se congelan cuando falla inte
 | :--- | :---: | :---: | :---: |
 | **Cajas Simultáneas** | 1 Caja | **Múltiples Cajas** | **Múltiples Cajas** |
 | **Sucursales** | 1 Sucursal | 1 Sucursal | **Múltiples Sucursales** |
-| **Mesón POS, Multiticket, Bodega y Arqueo Z** | ✅ Incluido | ✅ Incluido | ✅ Incluido |
-| **Excel BI Gerencial (8+ hojas sincronizadas)** | ✅ Incluido | ✅ Incluido | ✅ Incluido |
-| **ERP Básico:** Flujo de Caja, Compras, Cuentas por Pagar, Gastos, F29, Calendario `.ics`, Radar F7 y Cuaderno | ✅ Incluido | ✅ Incluido | ✅ Incluido |
-| **Contabilidad Formal:** Libro Diario, Libro Mayor (Partida Doble) y Asientos Manuales | ❌ | ✅ Incluido | ✅ Incluido |
-| **Cotizaciones Multi-Proveedor y Órdenes de Compra** (recepción directo a Bodega y F29) | ❌ | ✅ Incluido | ✅ Incluido |
+| **Mesón POS, Multiticket, Bodega, Conteo Pistola y Arqueo Z** | ✅ Incluido | ✅ Incluido | ✅ Incluido |
+| **Contabilidad Base:** Libro Diario, Libro Mayor (Partida Doble) y Asientos Manuales | ✅ Incluido | ✅ Incluido | ✅ Incluido |
+| **ERP Operativo:** Flujo de Caja, Compras, Cuentas por Pagar, Gastos, F29, Calendario `.ics`, Radar F7 y Excel BI | ✅ Incluido | ✅ Incluido | ✅ Incluido |
+| **Estado de Resultados Real (P&L)** + **Matriz ABC Pareto 80/20** | ❌ | ✅ Incluido | ✅ Incluido |
+| **Clientes VIP / Comerciantes** (descuento automático por RUT) | ❌ | ✅ Incluido | ✅ Incluido |
+| **Simulador de Inversión por Caja / Bulto (.990 y Punto de Equilibrio)** | ❌ | ✅ Incluido | ✅ Incluido |
+| **Cotizaciones Multi-Proveedor y Órdenes de Compra** (recepción directa a Bodega y F29) | ❌ | ✅ Incluido | ✅ Incluido |
 | **RRHH y Liquidaciones:** Contratos, comisiones y descuento automático de consumo interno/faltantes | ❌ | ✅ Incluido | ✅ Incluido |
-| **Conteo Físico Rápido con Pistola USB** | ❌ | ✅ Incluido | ✅ Incluido |
 | **Roles Personalizados (RBAC) y Bóveda Forense SHA-256 + Detector de Anomalías (Z-Score)** | ❌ | ✅ Incluido | ✅ Incluido |
 | **Multi-Sucursal:** Stock independiente por bodega, Guías de Traslado y Consolidado Gerencial | ❌ | ❌ | ✅ Incluido |
-| **BI Avanzado:** Predicción de Demanda 7 Días (estacionalidad), Combos Automáticos Market Basket y Simulador de Bulto | ❌ | ❌ | ✅ Incluido |
+| **BI Predictivo:** Predicción de Demanda 7 Días (estacionalidad) y Combos Automáticos Market Basket | ❌ | ❌ | ✅ Incluido |
 
 ---
 
@@ -110,10 +111,10 @@ A diferencia de los sistemas web tradicionales que se congelan cuando falla inte
 
 | Add-on | Estado | Valor Mensual | Descripción |
 | :--- | :---: | :---: | :--- |
-| **Libreta Inteligente de Fiados + Score + Envases** | ✅ Incluido | `0,0 UF` | Cuentas corrientes, score 0–100, envases fiados y cobro por WhatsApp. |
+| **Libreta Inteligente de Fiados + Score** | ✅ Incluido | `0,0 UF` | Cuentas corrientes, score 0–100, anotación manual de envases en libreta y cobro por WhatsApp. |
 | **Packs, Combos y Ofertas 2x1** | ✅ Incluido | `0,0 UF` | Armado de combos con descuento atómico de inventario real. |
 | **Boleta Electrónica SII (DTE 39/41)** | 🚀 Próximamente *(Incluido en tu plan)* | `0,0 UF` | Emisión offline con timbre PDF417 (RSA-SHA1), semáforo CAF y RCOF diario. |
-| **Botillería, ILA y Envases** | 🧩 Add-on | `0,25 UF + IVA` | Tasas ILA (31.5%, 20.5%, 18%, 10%), verificación `+18` y control de envases retornables. |
+| **Módulo Botillería: ILA, +18 y Garantía Automática de Retornables** | 🧩 Add-on | `0,25 UF + IVA` | Popup automático de garantía al escanear retornables, patio de envases, verificación `+18` y tasas ILA F29. |
 | **Notas de Crédito y Débito SII (DTE 61/56)** | 🧩 Add-on | `0,2 UF + IVA` | Emisión de referencias DTE 61/56 vinculadas a anulaciones o correcciones. |
 | **Lista Mayorista WhatsApp en 1 Clic** | 🧩 Add-on | `0,1 UF + IVA` | Exportación instantánea de ítems en stock crítico hacia tu distribuidor. |
 | **Control de Mermas y Pérdidas** | 🧩 Add-on | `0,1 UF + IVA` | Bajas auditadas por vencimiento, rotura o consumo interno de personal. |
