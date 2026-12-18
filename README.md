@@ -1,118 +1,137 @@
 <div align="center">
-  <h1 align="center">⚡ AuraPOS v1.0 Enterprise</h1>
-  <p align="center">
-    <b>El Sistema de Punto de Venta (POS) Offline-First definitivo para el retail tradicional y almacenes de barrio en Chile.</b>
-  </p>
 
-  <p align="center">
-    <img src="https://img.shields.io/badge/Python-3.11%2B-blue.svg?style=flat-square&logo=python&logoColor=white" alt="Python">
-    <img src="https://img.shields.io/badge/UI-CustomTkinter-4f46e5.svg?style=flat-square" alt="CustomTkinter">
-    <img src="https://img.shields.io/badge/Database-SQLite%20WAL-003b57.svg?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite">
-    <img src="https://img.shields.io/badge/Cloud-Supabase-10b981.svg?style=flat-square&logo=supabase&logoColor=white" alt="Supabase">
-    <img src="https://img.shields.io/badge/Platform-Windows-0078d7.svg?style=flat-square&logo=windows&logoColor=white" alt="Windows">
-    <img src="https://img.shields.io/badge/License-Proprietary-red.svg?style=flat-square" alt="License">
-  </p>
+# ⚡ AuraPOS v1.0 Enterprise
+
+**El Sistema de Punto de Venta (POS) y ERP Offline-First definitivo para el retail tradicional, minimarkets y botillerías en Chile.**
+
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![UI](https://img.shields.io/badge/UI-PySide6%20%2F%20Qt6%20Obsidian%20Glass-41CD52?style=flat-square&logo=qt&logoColor=white)
+![Win7](https://img.shields.io/badge/Legacy-Windows%207%20PySide2-0078D6?style=flat-square&logo=windows&logoColor=white)
+![Compiler](https://img.shields.io/badge/Build-Nuitka%20C%2B%2B%20Nativo-orange?style=flat-square)
+![Database](https://img.shields.io/badge/Database-SQLite%20WAL%20%2B%20FTS5-003B57?style=flat-square&logo=sqlite&logoColor=white)
+![Cloud](https://img.shields.io/badge/Cloud-Supabase%20Storage%20%26%20Edge-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-Windows%207%2F10%2F11-0078D6?style=flat-square&logo=windows&logoColor=white)
+![Support](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/AuraPOSCL/AuraPOS/main/feedback/stats.json&style=flat-square)
+![License](https://img.shields.io/badge/License-Proprietary-DC2626?style=flat-square)
+
+[⭐ Ver Reseñas Verificadas y Marcador de Efectividad](./feedback/RESENAS.md)
+
 </div>
 
 ---
 
-## 💡 ¿Qué es AuraPOS?
-**AuraPOS** es un software de escritorio comercializado como **SaaS B2B**, diseñado específicamente para minimarkets, almacenes de barrio, panaderías y botillerías en Chile. A diferencia de los POS tradicionales basados 100% en la nube (que colapsan y dejan de vender cuando falla la conexión a internet), AuraPOS opera bajo una arquitectura **Offline-First indestructible**.
+## 🎯 ¿Qué es AuraPOS Enterprise?
+
+**AuraPOS Enterprise** es un software de Punto de Venta (POS) y gestión ERP diseñado específicamente para la realidad operativa, tributaria y comercial del comercio minorista chileno (almacenes de barrio, minimarkets, botillerías, panaderías, ferreterías y distribuidoras).
+
+A diferencia de los sistemas web tradicionales que se congelan cuando falla internet o cobran comisiones por cada terminal lento, AuraPOS opera bajo una arquitectura **100% Offline-First** compilada a código nativo (**Nuitka C++** en Windows 10/11 y **PySide2** para equipos antiguos con Windows 7 SP1), garantizando **latencia de milisegundos al escanear** incluso con más de **120.000 ventas históricas y 6.500+ productos**.
 
 ---
 
-## 📊 Comparativa de Mercado
+## 🏗️ Arquitectura Técnica y Rendimiento
 
-| Criterio | AuraPOS v1.0 Enterprise | Sistemas Tradicionales en la Nube (e.g., Bsale, Fudo) | Máquinas "Smart POS" (e.g., Redelcom, Transbank) |
-| :--- | :--- | :--- | :--- |
-| **Dependencia de Red** | **Ninguna para vender.** Operación 100% local. Sincroniza en background al detectar red. | **Alta.** Si el internet falla o se satura (VTR/Entel), la caja se detiene por completo. | **Alta.** Dependen de conectividad móvil (Chip/Wi-Fi) para procesar transacciones. |
-| **Velocidad de Caja** | **Instantánea.** Ejecución local en SQLite3 WAL, cero latencia de red. | **Media / Variable.** Sujeta a la velocidad y latencia del proveedor de internet. | **Media.** Limitada por la potencia del hardware físico del dispositivo. |
-| **Herramientas de Almacén** | **Avanzadas y Locales.** Multiplicador de supermercado, balanzas EAN-13, libreta de fiados y mermas. | **Muy avanzadas.** Control multi-sucursal y reportes en la nube. | **Básicas / Nulas.** Enfoque exclusivo en cobro con tarjeta, sin gestión logística. |
-| **Cumplimiento Legal (Chile)** | **Nativo.** Ley de Redondeo (Ley 20.956) e IVA del 19% integrados. | **Alto.** Emisión electrónica de documentos tributarios. | **Básico.** Emisión de boleta electrónica estándar del operador. |
-| **Costo Operativo** | **SaaS Predictivo.** Sin cobros ocultos por transacción o comisiones por venta. | **Medio - Alto.** Suscripciones mensuales fijas recurrentes. | **Comisión por venta** + arriendo o compra mensual de equipo. |
-
----
-
-## 🔎 Capacidades y Módulos de la v1.0
-
-### 🛒 1. Mesón de Venta e Interfaz (POS)
-* **Búsqueda Dual y Multiplicador:** Permite escaneo directo o uso de multiplicador de supermercado (ej: `3*CODIGO`).
-* **Pago Mixto Inteligente:** Fraccionamiento de cuentas entre efectivo y tarjetas, aplicando la *Ley de Redondeo (Ley N° 20.956)* estrictamente a la fracción en efectivo.
-* **Libreta de Fiados Flexible:** Gestión de cuentas corrientes de vecinos con opción de abono directo o **Fiado Express** de única vez con notas personalizadas.
-* **Impresión Térmica ESC/POS:** Conexión nativa con impresoras USB de 58mm/80mm y respaldo dual automático en archivos `.json` estructurados y `.txt` dentro de la carpeta local `Boletas/`.
-
-### 🛡️ 2. Seguridad y Control Interno
-* **Jerarquía Estricta de Roles:** Cuentas segregadas entre *Vendedor* (operación de caja), *Admin* (dueño del local con control de bodega, precios y cajeros) y *SuperAdmin*.
-* **Cambio Rápido por PIN:** Cambio de operador al vuelo mediante PINs seguros de 4 dígitos.
-* **Auditoría Ciega (`audit_logs`):** Registro inalterable y filtrable en tiempo real de cada venta, retiro de caja, gasto o merma.
-* **Criptografía Robusta:** Hashing de credenciales con **PBKDF2-HMAC-SHA256** (250.000 iteraciones) y protección contra *Timing Attacks*.
-
-### 🇨🇱 3. Cumplimiento Normativo (Chile)
-* **Ley N° 20.956 de Redondeo:** Ajuste automático de centavos en pagos de efectivo (terminaciones 1-5 a la baja, 6-9 al alza).
-* **Soporte Balanzas EAN-13 (Prefijo 20):** Lectura e interpretación de etiquetas de peso en gramos para fiambrerías y panaderías.
-* **Márgenes Comerciales:** Control de rentabilidad y calculadora de precios bonitos (.990) con desglose de IVA (19%).
-
----
-
-## ☁️ Arquitectura Híbrida y Cloud Sync
-* **Offline-First Absoluto:** El motor SQLite opera en modo `WAL` con transacciones atómicas `BEGIN IMMEDIATE`.
-* **Sincronización Supabase Storage:** Un hilo demonio en segundo plano empaqueta los estados del inventario y las ventas pendientes en formato JSON y los sube a Supabase Storage organizándolos limpiamente en carpetas virtuales por local (`/{slug_local}_{hwid_corto}/sync_timestamp.json`).
-* **Motor de Licencias (Kill-Switch):** Bloqueo por firma única de hardware (**HWID**), periodo de prueba de 15 días y revalidación mensual asíncrona.
-
----
-
-## 🤝 Soporte Técnico y Acompañamiento (100% Gratuito)
-
-Sabemos que en un negocio de barrio cada minuto cuenta y la caja no puede detenerse. No usamos sistemas lentos de tickets por correo:
-
-* 💬 **Atención Personal por WhatsApp:** Comunicación directa con el equipo técnico para resolver dudas operativas al instante.
-* 🖥️ **Soporte Remoto Inmediato vía AnyDesk:** Si tienes un problema con la impresora, la base de datos o un producto, nos conectamos remotamente a tu pantalla mediante AnyDesk y lo solucionamos en minutos frente a tus ojos.
-* 🛡️ **Costo Cero:** El soporte técnico remoto, la resolución de incidencias y el acompañamiento inicial son **100% gratuitos**, incluidos en tu suscripción sin cobros extra por llamada.
-  
----
-
-## 🗺️ Roadmap Oficial: Próxima Actualización v1.1 (Inicios de Octubre 2026)
-
-AuraPOS evoluciona de forma constante. La versión **1.1 Enterprise** ya está en desarrollo activo y llegará a inicios del próximo mes con las dos integraciones más esperadas del mercado:
-
-- [ ] **Facturación Electrónica SII (DTE):** Emisión legal directa de Boletas Electrónicas de Ventas y Servicios autorizadas por el Servicio de Impuestos Internos, con timbre fiscal impreso en el ticket térmico.
-- [ ] **Integración Transbank POS Integrado (Serial/USB):** Envío automático del monto de la venta directo a la maquinita POS (Verifone/Ingenico), evitando errores de tipeo manual de los cajeros.
-- [ ] **Protección Anti-Desinstalación de Datos:** Persistencia blindada de la base de datos local en actualizaciones de software.
-
----
-
-## 🎁 Beneficio Exclusivo de Fidelización (Hardware Incluido)
-
-El entorno óptimo para exprimir la velocidad de AuraPOS es con un lector de códigos de barras. Por eso premiamos la lealtad de tu negocio:
-
-> 🏆 **Lector de Códigos de Barra de Regalo:**  
-> Al cumplir tu **6to mes de suscripción activa continua**, te enviamos a tu local un **Lector de Códigos de Barra USB (1D/2D)** completamente **gratis**, sin costos de equipo ni arriendos ocultos.
----
-
-## 🛠️ Stack Tecnológico
-* **Lenguaje:** Python 3.11+
-* **Interfaz Gráfica:** CustomTkinter (Material Design 3 / Dark Slate)
-* **Base de Datos:** SQLite3 (WAL Mode) + Supabase (PostgreSQL / Storage)
-* **Distribución:** Binario autónomo compilado con Nuitka e instalador con Inno Setup.
-
----
-
-## 💻 Requisitos del Sistema
-
-AuraPOS fue diseñado con ingeniería de bajo consumo (C++ nativo y SQLite WAL), permitiendo una velocidad instantánea incluso en computadores antiguos, pantallas táctiles de mesón y equipos reacondicionados de bajos recursos.
-
-| Componente | Requisitos Mínimos | Requisitos Recomendados |
+| Componente | Tecnología Implementada | Beneficio Operativo Real |
 | :--- | :--- | :--- |
-| **Memoria RAM** | **2 GB RAM** *(Consumo real de AuraPOS: ~140 MB, hasta 10 veces más liviano que sistemas web)* | **4 GB - 8 GB RAM** |
-| **Procesador (CPU)** | Intel Celeron, Intel Atom, AMD E-Series o Core 2 Duo (1.6 GHz Dual-Core) | Intel Core i3 / AMD Ryzen o superior |
-| **Sistema Operativo** | Windows 10 (32-bit / 64-bit) / Windows 10 Home o LTSC | Windows 10 / Windows 11 (64-bit) |
-| **Almacenamiento** | **300 MB libres** en disco (Funciona en discos duros HDD tradicionales) | Disco Sólido (SSD) de cualquier tamaño |
-| **Resolución de Pantalla** | **1024 x 768 px** (Compatible con monitores touch POS clásicos de 15") | 1366 x 768 px o 1920 x 1080 px Full HD |
-| **Periféricos** | Teclado y mouse USB | Lector de código de barras USB y/o Impresora térmica |
-| **Conexión a Internet** | **Cero para vender.** Funciona desconectado de la red todo el día. | Conexión esporádica (Wi-Fi/móvil) para sincronización |
+| **Interfaz Gráfica** | **PySide6 (Qt6) Obsidian Liquid Glass** + compatibilidad **PySide2 (Qt5)** | 60 FPS fluidos, soporte HiDPI / escala configurable (100%–150%), scroll táctil/touchpad nativo. |
+| **Modo Rendimiento** | Detección automática de hardware (`RAM <= 2.3 GB` o `<= 2 núcleos`) | Apaga sombras DWM y animaciones en PCs antiguos para mantener fluidez total. |
+| **Motor de Datos** | **SQLite en modo WAL** (`busy_timeout=10000`, transacciones `BEGIN IMMEDIATE`) | Cero bloqueos entre caja, respaldos y estadísticas; resistente a cortes de luz. |
+| **Buscador Instantáneo** | **SQLite FTS5** (Full-Text Search) con triggers en tiempo real | Búsqueda por nombre, código de barras o jergas/modismos locales en <5 ms. |
+| **Impresión Térmica** | **ESC/POS RAW Spooler Nativo (Windows)** | Compatible con 58mm (32 col.) y 80mm (42 col.), corte de papel, logo monocromático y gaveta RJ11. |
+| **Nube y Backups** | **Supabase + Puente GitHub (Edge Functions)** | Sincronización de ventas en segundo plano y respaldos `.zip` (BD + CAF) programables por el dueño. |
+| **Seguridad Local** | **PBKDF2-HMAC-SHA256** (250.000 iteraciones) + bloqueo anti fuerza bruta | Protección de contraseñas, PINs de 4 dígitos, HWID único y auditoría forense SHA-256. |
 
-> 🚀 **Ventaja frente a la competencia:** Los sistemas basados en navegador web (Chrome) o Electron saturan la memoria y exigen mínimo 4 GB o 8 GB de RAM para no quedarse pegados. AuraPOS corre sobre código de máquina nativo, garantizando que una máquina modesta vuele a máxima velocidad.
+---
 
-## 📞 Contacto y Desarrollo
-* **GitHub Organization:** [@AuraPOSCL](https://github.com/AuraPOSCL)
-* **Desarrollo Enterprise Offline-First**
+## 🧩 Detalle Completo de Módulos (Comparativa 1 a 1)
+
+### 1. 🛒 Mesón de Ventas (POS) de Alta Velocidad
+* **Multiticket Estilo Chrome (`F2`):** Hasta 6 carritos en paralelo sin perder descuentos, socios ni ítems.
+* **Atajos completos de teclado:**
+  * `F1` Buscador instantáneo | `F2` Nuevo Ticket | `F3` Ítem Libre / Venta Rápida | `F4` Multiplicador Cantidad
+  * `F5` Verificador de Precios en vivo | `F6` Cambio Rápido de Producto | `F7` Radar "No Hay / Lo Pidieron"
+  * `F11` Pantalla Completa | `F12` Cobrar | `Esc` Limpiar / Cancelar
+* **Balanza y Pesables:** Decodificador automático de etiquetas **EAN-13 (Prefijo 20)** y modal dual para vender al peso por **Monto exacto ($)** o **Kilogramos (Kg)**.
+* **Precios Mayoristas Automáticos:** Escala de precio mayorista automática al alcanzar la cantidad umbral configurada por producto.
+* **Favoritos y Categorías:** Grilla visual táctil que redirige automáticamente a cantidad (Enter vacío = 1) para evitar errores de cobro.
+* **Impresión Desacoplada:** Hilo asíncrono independiente para tickets y apertura de gaveta RJ11; si se acaba el papel o falla la impresora, **la venta jamás se pierde ni se detiene**. Incluye botón de **Reimpresión de Última Boleta (`🖨️`)**.
+* **Cumplimiento Legal Chile:**
+  * **Ley N° 20.956 (Ley de Redondeo)** aplicada estrictamente solo en pagos en efectivo (y en la porción efectivo de pagos mixtos).
+  * Desglose exacto de **Valor Neto, IVA (19%) e ILA (D.L. 825)** en cada venta.
+* **Fidelización por RUT:** Validación Módulo 11 de RUT chileno, acumulación y canje de **Puntos** configurables por cada $1.000 CLP.
+* **Medios de Pago:** Efectivo (con cálculo de vuelto y billetes rápidos), Débito, Crédito, Transferencia Bancaria Directa (con datos SBIF), Pago Mixto y Fiado Flexible.
+
+### 2. 📦 Gestión de Bodega e Inventario
+* **Catálogo Paginado a 60 FPS:** Semáforo visual de stock crítico/bajo mínimo, costos netos, márgenes en vivo y jergas/modismos de búsqueda (`aliases`).
+* **Importadores Masivos:** Carga desde **Excel (`.xlsx`)** y lectura directa de **Facturas Electrónicas XML del SII** con detección de SKUs nuevos.
+* **Flejes de Góndola 80mm:** Impresión térmica directa de flejes de precio gigante con código de barras **CODE128** y escala mayorista.
+* **Fecha de Vencimiento y Módulo Anti-Merma:** Campo `YYYY-MM-DD` validado; alerta productos próximos a vencer y sugiere **Packs de Rescate** con un clic.
+* **Inteligencia de Panadería:** Alerta de pan del día anterior pendiente de merma y sugerencia de remate cuando baja el flujo antes del cierre.
+* **Herramientas de Precio:** Calculadora por margen neto con redondeo psicológico `.990` y ajuste masivo de precios por porcentaje y categoría.
+
+### 3. 📓 Libreta Inteligente de Fiados (Dinero y Envases)
+* **Vecinos Frecuentes y Fiado Express:** Con tope configurable por vendedor y opción de exigir PIN de Administrador.
+* **Score Crediticio Automático (0 a 100):** Calcula confiabilidad del cliente según compras al contado, abonos, antigüedad y días de mora.
+* **Control de Envases Retornables:** Registro de botellas prestadas/devueltas por vecino y balance de envases en patio.
+* **Abonos flexibles y Cobranza WhatsApp:** Envío de recordatorio de deuda en 1 clic por WhatsApp y política configurable de abono mínimo.
+
+### 4. 🔒 Control de Turnos, Seguridad Antirrobo y Capacitación
+* **Apertura Obligatoria de Caja:** Al iniciar el sistema y tras cada cierre de turno (solo un Administrador o PIN Admin puede omitir).
+* **Arqueo y Ticket Z:** Calculadora rápida de billetes y monedas chilenas, modalidad **Arqueo Normal** o **Arqueo Ciego**, historial de cierres Z y tope de seguridad en gaveta.
+* **Motor Antirrobo Silencioso (`void_logs` + `audit_logs`):** Registra en segundo plano (0 ms) cada ítem quitado, cantidad disminuida, ticket cancelado y uso de Venta Libre (`F3`), generando alertas silenciosas al dueño si se superan umbrales por turno.
+* **Modo Entrenamiento (Sandbox):** Clona la BD a un entorno aislado para capacitar cajeros nuevos sin afectar stock ni contabilidad real.
+* **Pausa Rápida (`🔒`):** Bloqueo instantáneo con teclado numérico y PIN de 4 dígitos.
+
+---
+
+## 💼 Modelo Comercial: Planes vs Add-ons Modulares
+
+> **Importante:** En AuraPOS los **Planes** definen la estructura operativa (cajas, sucursales y nivel de ERP), mientras que los **Add-ons** son módulos especializados independientes que cualquier cliente puede activar (con prueba gratuita de 7 días).
+
+### 📊 Comparativa Oficial de Planes
+
+| Característica / Módulo | 🟢 Plan BÁSICO<br>**0,6 UF + IVA / mes** | 🔵 Plan PRO<br>**1,25 UF + IVA / mes** | 🟣 Plan ENTERPRISE<br>**2,2 UF + IVA / mes** |
+| :--- | :---: | :---: | :---: |
+| **Cajas Simultáneas** | 1 Caja | **Múltiples Cajas** | **Múltiples Cajas** |
+| **Sucursales** | 1 Sucursal | 1 Sucursal | **Múltiples Sucursales** |
+| **Mesón POS, Multiticket, Bodega y Arqueo Z** | ✅ Incluido | ✅ Incluido | ✅ Incluido |
+| **Excel BI Gerencial (8+ hojas sincronizadas)** | ✅ Incluido | ✅ Incluido | ✅ Incluido |
+| **ERP Básico:** Flujo de Caja, Compras, Cuentas por Pagar, Gastos, F29, Calendario `.ics`, Radar F7 y Cuaderno | ✅ Incluido | ✅ Incluido | ✅ Incluido |
+| **Contabilidad Formal:** Libro Diario, Libro Mayor (Partida Doble) y Asientos Manuales | ❌ | ✅ Incluido | ✅ Incluido |
+| **Cotizaciones Multi-Proveedor y Órdenes de Compra** (recepción directo a Bodega y F29) | ❌ | ✅ Incluido | ✅ Incluido |
+| **RRHH y Liquidaciones:** Contratos, comisiones y descuento automático de consumo interno/faltantes | ❌ | ✅ Incluido | ✅ Incluido |
+| **Conteo Físico Rápido con Pistola USB** | ❌ | ✅ Incluido | ✅ Incluido |
+| **Roles Personalizados (RBAC) y Bóveda Forense SHA-256 + Detector de Anomalías (Z-Score)** | ❌ | ✅ Incluido | ✅ Incluido |
+| **Multi-Sucursal:** Stock independiente por bodega, Guías de Traslado y Consolidado Gerencial | ❌ | ❌ | ✅ Incluido |
+| **BI Avanzado:** Predicción de Demanda 7 Días (estacionalidad), Combos Automáticos Market Basket y Simulador de Bulto | ❌ | ❌ | ✅ Incluido |
+
+---
+
+### 🧩 Add-ons Modulares (Opcionales, independientes del Plan)
+
+| Add-on | Estado | Valor Mensual | Descripción |
+| :--- | :---: | :---: | :--- |
+| **Libreta Inteligente de Fiados + Score + Envases** | ✅ Incluido | `0,0 UF` | Cuentas corrientes, score 0–100, envases fiados y cobro por WhatsApp. |
+| **Packs, Combos y Ofertas 2x1** | ✅ Incluido | `0,0 UF` | Armado de combos con descuento atómico de inventario real. |
+| **Boleta Electrónica SII (DTE 39/41)** | 🚀 Próximamente *(Incluido en tu plan)* | `0,0 UF` | Emisión offline con timbre PDF417 (RSA-SHA1), semáforo CAF y RCOF diario. |
+| **Botillería, ILA y Envases** | 🧩 Add-on | `0,25 UF + IVA` | Tasas ILA (31.5%, 20.5%, 18%, 10%), verificación `+18` y control de envases retornables. |
+| **Notas de Crédito y Débito SII (DTE 61/56)** | 🧩 Add-on | `0,2 UF + IVA` | Emisión de referencias DTE 61/56 vinculadas a anulaciones o correcciones. |
+| **Lista Mayorista WhatsApp en 1 Clic** | 🧩 Add-on | `0,1 UF + IVA` | Exportación instantánea de ítems en stock crítico hacia tu distribuidor. |
+| **Control de Mermas y Pérdidas** | 🧩 Add-on | `0,1 UF + IVA` | Bajas auditadas por vencimiento, rotura o consumo interno de personal. |
+| **Personalización Avanzada de Boleta** | 🧩 Add-on | `0,1 UF + IVA` | Logotipo monocromático ESC/POS en cabecera, redes sociales y pie dinámico. |
+| **Integración Transbank POS** | ⏳ Próximamente | `0,15 UF + IVA` | Conexión directa por cable a pinpad bancario. |
+| **Integración SmartPOS Mercado Pago Point** | ⏳ Próximamente | `0,15 UF + IVA` | Envío automático de montos al terminal inalámbrico Mercado Pago Point. |
+| **Asistente Gerencial IA** | ⏳ Próximamente *(Incluido en Plan)* | — | Consultas gerenciales por texto/voz y proyección asistida. |
+
+---
+
+## ☁️ Respaldo, Continuidad Operativa y Soporte Transparente
+
+* **Respaldos Locales Automáticos:** Copia diaria en caliente mediante SQLite Online Backup API + empaquetado `.zip` (Base de datos + CAF) en `ProgramData`.
+* **Respaldo Remoto Programable por el Dueño:** Desde **Ajustes**, cada local decide si activa el respaldo remoto y su periodicidad (`1h`, `6h`, `12h`, `24h` o semanal), con rotación semanal en **Supabase Storage** y resguardo ordenado por local.
+* **Auto-Servicio y Soporte:** Incluye Auto-Reparador seguro (`PRAGMA integrity_check` + `REINDEX` sin borrar ventas), generador de informe técnico para soporte y **Buzón integrado de Reseñas Públicas y Reclamos/Consultas con seguimiento en vivo** (`En Lista de Espera` → `Leído` → `Resuelto`).
+
+---
+
+<div align="center">
+<sub>Desarrollado en Chile para el comercio real • <b>AuraPOS Enterprise</b></sub>
+</div>
