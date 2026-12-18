@@ -125,6 +125,10 @@ A diferencia de los sistemas web tradicionales que se congelan cuando falla inte
 
 ---
 
+* **🏖️ Garantía de Pausa Solidaria (1 Mes/Año):** Si tu comercio cierra temporalmente por vacaciones (15 a 30 días continuos; traspasable al inicio del año siguiente si ocurre a fin de año) o atraviesa una fuerza mayor acreditada ante el SII (F29 Sin Movimiento o Resumen de Boletas SII en $0), puedes solicitar la congelación temporal de tu licencia **sin perder ni un solo dato**, pagando únicamente los meses que realmente operas *(máximo 1 vez cada 12 meses, sujeto a validación)*.
+
+---
+
 ## ☁️ Respaldo, Continuidad Operativa y Soporte Transparente
 
 * **Respaldos Locales Automáticos:** Copia diaria en caliente mediante SQLite Online Backup API + empaquetado `.zip` (Base de datos + CAF) en `ProgramData`.
