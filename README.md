@@ -116,6 +116,31 @@ A diferencia de los sistemas web tradicionales que se congelan cuando falla inte
 * **🖨️ Regalo de Fidelidad al Mes 6:** Al cumplir **6 mensualidades pagadas consecutivas** *(sin contar prueba gratuita ni mes exonerado)*, el local recibe gratis **1 Impresora Térmica 80mm nueva** o **1 Lector 1D/2D nuevo** de marca reconocida *(sujeto a stock mayorista; se garantiza marca y categoría, no modelo exacto; pasa a propiedad definitiva del cliente sin permanencia posterior; entrega presencial gratis en Rancagua y alrededores, envío por pagar a regiones)*.
 
 ---
+## ⚡ Rendimiento y Benchmarks Reales
+
+Medido con la suite `tests_aurapos3.py` (Python + PySide6 + SQLite WAL):
+
+### Operación con catálogo grande (2.000 productos + 3.000 ventas)
+| Perfil de Hardware | Escaneo + Repintado (p95) | Búsqueda FTS5 (p95) | Guardado Venta WAL (p50) | RAM Pico |
+| --- | :---: | :---: | :---: | :---: |
+| **Normal** *(CPU completa, carga lazy)* | 19.4–22.9 ms | 4.85–7.62 ms | 11.2 ms | **133.6 MB** *(89 MB priv.)* |
+| **PC Antigua** *(2 núcleos, 45% CPU, GPU Soft)* | 24.8 ms | 7.36 ms | 10.2 ms | **134.1 MB** *(89.7 MB priv.)* |
+| **Extremo Mínimo** *(1 núcleo, 15% CPU, GPU Soft)* | 23.0–27.6 ms | 7.69–9.48 ms | 12.4 ms | **137.9 MB** *(93.2 MB priv.)* |
+| **Full UI cargada** *(todas las vistas y 9 tabs ERP)* | 20.1–26.1 ms | — | — | **192.9 MB** |
+
+### Estrés anual (100.000 ventas + 200.000 ítems)
+- **Throughput de escritura:** **125.1 ventas/seg** (`1.500` ventas en `11.99 s`).
+- **Búsqueda FTS5:** `4.28 ms`.
+- **Dashboard Hoy:** `14.41 ms` | **Dashboard Histórico (2 años):** `270.44 ms`.
+- **Auditoría:** `3.00 ms`.
+- **Exportación Excel BI (10 hojas, 100k filas):** `6.01 s` (RAM pico `272.7 MB`).
+- **Backup ZIP en caliente (BD 1 año + CAF):** `1.94 s` (`6.27 MB`).
+
+### Requisitos de Sistema
+- **Mínimo funcional:** Windows 7 SP1 / 10 / 11 (x64), CPU 1–2 núcleos (1.4+ GHz), **2 GB RAM**, gráficos integrados/software *(Modo Rendimiento ON)*.
+- **Recomendado producción:** Windows 10 / 11 (x64), CPU 2+ núcleos, **4+ GB RAM**, SSD.
+
+---
 
 ### 🧩 Add-ons Modulares (Opcionales, independientes del Plan)
 
