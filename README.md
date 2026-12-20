@@ -114,8 +114,6 @@ A diferencia de los sistemas web tradicionales que se congelan cuando falla inte
 ---
 ## ⚡ Rendimiento y Benchmarks Reales
 
-Medido con la suite `tests_aurapos3.py` (Python + PySide6 + SQLite WAL):
-
 ### Operación con catálogo grande (2.000 productos + 3.000 ventas)
 | Perfil de Hardware | Escaneo + Repintado (p95) | Búsqueda FTS5 (p95) | Guardado Venta WAL (p50) | RAM Pico |
 | --- | :---: | :---: | :---: | :---: |
@@ -168,5 +166,4 @@ Medido con la suite `tests_aurapos3.py` (Python + PySide6 + SQLite WAL):
 
 <div align="center">
 <sub>Desarrollado en Chile para el comercio real • <b>AuraPOS Enterprise</b></sub>
-</div> real • <b>AuraPOS Enterprise</b></sub>
 </div>
