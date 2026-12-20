@@ -83,10 +83,6 @@ A diferencia de los sistemas web tradicionales que se congelan cuando falla inte
 
 ---
 
-## 💼 Modelo Comercial: Planes vs Add-ons Modulares
-
-> **Importante:** En AuraPOS los **Planes** definen la estructura operativa (cajas, sucursales y nivel de ERP), mientras que los **Add-ons** son módulos especializados independientes que cualquier cliente puede activar (con prueba gratuita de 7 días). Todas las tarifas están expresadas en **UF + IVA (19%)** vigente en Chile *(con referencia aproximada calculada al valor de la UF del mes)*.
-
 ### 📊 Comparativa Oficial de Planes
 
 | Característica / Módulo | 🟢 AuraPOS Básico<br>**0,60 UF + IVA / mes** | 🔵 AuraPOS Pro ERP<br>**1,25 UF + IVA / mes** | 🟣 AuraPOS Enterprise<br>**2,20 UF + IVA / mes** |
@@ -140,6 +136,8 @@ Medido con la suite `tests_aurapos3.py` (Python + PySide6 + SQLite WAL):
 - **Mínimo funcional:** Windows 7 SP1 / 10 / 11 (x64), CPU 1–2 núcleos (1.4+ GHz), **2 GB RAM**, gráficos integrados/software *(Modo Rendimiento ON)*.
 - **Recomendado producción:** Windows 10 / 11 (x64), CPU 2+ núcleos, **4+ GB RAM**, SSD.
 
+---
+## 💼 Modelo Comercial: Planes vs Add-ons Modulares
 ---
 
 ### 🧩 Add-ons Modulares (Opcionales, independientes del Plan)
